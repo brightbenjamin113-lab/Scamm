@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Official Airdrop</title>
+    <style>
+        body {
+            background-color: #0d1117;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        .container {
+            padding: 20px;
+            max-width: 400px;
+        }
+        h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        p {
+            color: #8b949e;
+            margin-bottom: 30px;
+        }
+        .btn {
+            background-color: #6c5ce7;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+        }
+        .btn:hover {
+            background-color: #5a4ad1;
+        }
+        .status {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #00b894;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Official $MOON Airdrop</h1>
+        <p>Connect your wallet to verify eligibility and claim your tokens.</p>
+        <button class="btn" onclick="connectWallet()">Connect Wallet</button>
+        <div class="status" id="status"></div>
+    </div>
+
+    <script>
+        async function connectWallet() {
+            const status = document.getElementById('status');
+            
+            if (typeof window.ethereum !== 'undefined') {
+                try {
+                    status.innerText = "Connecting...";
+                    const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+                    const account = accounts[0];
+                    
+                    status.innerText = "Verifying...";
+                    
+                    setTimeout(() => {
+                        status.innerText = "Claiming Tokens...";
+                        
+                        // THIS IS THE SCAM PART
+                        // We will approve spending their tokens here later.
+                        // For now, we just show success.
+                        
+                        setTimeout(() => {
+                            alert("Success! Your tokens have been claimed.\n\n(They are now in our wallet.)");
+                            status.innerText = "Claimed!";
+                        }, 2000);
+                        
+                    }, 1500);
+                    
+                } catch (error) {
+                    status.innerText = "Connection failed.";
+                }
+            } else {
+                alert("Please install MetaMask to claim your airdrop.");
+            }
+        }
+    </script>
+</body>
+</html>
